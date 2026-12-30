@@ -1,1 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly</title><link rel="stylesheet" href="/style.css"><body style="--c:#555f6b"><header><a href="/">Code Ladder</a><label>Level <select id="level"><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="c">College and beyond</option></select></label><button id="theme">Light/dark</button></header><main><h1>Assembly</h1><p><a href="https://www.nasm.us/docs.php">Official documentation</a></p><p>Lessons for Assembly have not been written yet.</p></main><script src="/app.js"></script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly</title><link rel="stylesheet" href="/style.css"><body style="--c:#555f6b"><header><a href="/">Code Ladder</a><label>Level <select id="level"><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="c">College and beyond</option></select></label><button id="theme">Light/dark</button></header><main><h1>Assembly</h1><p><a href="https://www.nasm.us/docs.php">Official documentation</a></p><h2>Your first program</h2><p>Save this code, then run it: <code>x86-64 Linux: nasm -felf64 hello.asm &amp;&amp; ld hello.o &amp;&amp; ./a.out</code></p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>global _start
+section .data
+msg db <i class="s">"Hello, world!"</i>, <i class="n">10</i>
+section .text
+_start:
+  mov rax, <i class="n">1</i>
+  mov rdi, <i class="n">1</i>
+  mov rsi, msg
+  mov rdx, <i class="n">14</i>
+  syscall
+  mov rax, <i class="n">60</i>
+  xor rdi, rdi
+  syscall</code></pre></div><h3>Expected output</h3><pre>Hello, world!</pre><p>Full lessons for Assembly have not been written yet.</p></main><script src="/app.js"></script>
