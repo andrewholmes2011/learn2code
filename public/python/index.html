@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python</title><link rel="stylesheet" href="/style.css"><body style="--c:#3776ab"><header><a href="/">Code Ladder</a><label>Level <select id="level"><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="c">College and beyond</option></select></label><button id="theme">Light/dark</button></header><main><h1>Python</h1><p><a href="https://docs.python.org/3/">Official documentation</a></p><nav><a href="#t0">Variables and types</a><a href="#t1">Conditionals</a><a href="#t2">Loops</a></nav><section id="t0"><h2>Variables and types</h2><div data-band="m"><p>A variable is a name stuck onto a value, like a label on a box. Text is a string; whole numbers are integers.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>pet = <i class="s">"cat"</i>
+legs = <i class="n">4</i>
+print(pet, <i class="s">"has"</i>, legs, <i class="s">"legs"</i>)</code></pre></div><h3>Output</h3><pre>cat has 4 legs</pre><h3>Common mistake</h3><p>Writing pet = cat without quotes makes Python look for a variable called cat.</p><h3>Exercise</h3><p>Store your age in a variable and print next year’s age.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>age = <i class="n">12</i>
+print(age + <i class="n">1</i>)</code></pre></div></details></div><div data-band="h"><p>Names are bound to objects, and the type belongs to the object, not the name. Convert explicitly when mixing text and numbers.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>price = <i class="s">"4.50"</i>
+total = float(price) * <i class="n">3</i>
+print(f<i class="s">"{total:.2f}"</i>, type(total).__name__)</code></pre></div><h3>Output</h3><pre>13.50 float</pre><h3>Common mistake</h3><p>"3" + 4 raises TypeError; Python won’t guess the conversion.</p><h3>Exercise</h3><p>Turn the string "72" (Fahrenheit) into Celsius, to 1 decimal.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>c = (int(<i class="s">"72"</i>) - <i class="n">32</i>) * <i class="n">5</i> / <i class="n">9</i>
+print(f<i class="s">"{c:.1f}"</i>)</code></pre></div></details></div><div data-band="c"><p>Assignment binds a reference and never copies. Two names can share one mutable object; identity (is) differs from equality (==).</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>a = [<i class="n">1</i>, <i class="n">2</i>]
+b = a
+c = a.copy()
+b.append(<i class="n">3</i>)
+print(a, c, a <i class="k">is</i> b, a <i class="k">is</i> c)</code></pre></div><h3>Output</h3><pre>[1, 2, 3] [1, 2] True False</pre><h3>Common mistake</h3><p>copy() is shallow: nested lists are still shared.</p><h3>Exercise</h3><p>Copy [[1], [2]] so that changing an inner list leaves the original alone.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">import</i> copy
+x = [[<i class="n">1</i>], [<i class="n">2</i>]]
+y = copy.deepcopy(x)
+y[<i class="n">0</i>].append(<i class="n">9</i>)
+print(x)</code></pre></div></details></div></section><section id="t1"><h2>Conditionals</h2><div data-band="m"><p>An if statement lets the program choose. Indented lines run only when the test is true.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>temp = <i class="n">30</i>
+<i class="k">if</i> temp &gt; <i class="n">25</i>:
+    print(<i class="s">"Shorts!"</i>)
+<i class="k">else</i>:
+    print(<i class="s">"Jacket!"</i>)</code></pre></div><h3>Output</h3><pre>Shorts!</pre><h3>Common mistake</h3><p>Using = (store) where you need == (compare).</p><h3>Exercise</h3><p>Print “even” or “odd” for the number 7.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>n = <i class="n">7</i>
+print(<i class="s">"even"</i> <i class="k">if</i> n % <i class="n">2</i> == <i class="n">0</i> <i class="k">else</i> <i class="s">"odd"</i>)</code></pre></div></details></div><div data-band="h"><p>Chain tests with elif; the first true branch wins. Comparisons can be chained, as in maths.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>score = <i class="n">84</i>
+<i class="k">if</i> score &gt;= <i class="n">90</i>:
+    g = <i class="s">"A"</i>
+<i class="k">elif</i> <i class="n">80</i> &lt;= score &lt; <i class="n">90</i>:
+    g = <i class="s">"B"</i>
+<i class="k">else</i>:
+    g = <i class="s">"C"</i>
+print(g)</code></pre></div><h3>Output</h3><pre>B</pre><h3>Common mistake</h3><p>x == 1 or 2 is always truthy. Write x in (1, 2).</p><h3>Exercise</h3><p>Decide whether 2028 is a leap year.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>y = <i class="n">2028</i>
+print(y % <i class="n">4</i> == <i class="n">0</i> <i class="k">and</i> (y % <i class="n">100</i> != <i class="n">0</i> <i class="k">or</i> y % <i class="n">400</i> == <i class="n">0</i>))</code></pre></div></details></div><div data-band="c"><p>Conditions use truthiness, and and/or short-circuit, returning an operand. match (3.10+) destructures data.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">def</i> f(p):
+    <i class="k">match</i> p:
+        <i class="k">case</i> (<i class="n">0</i>, <i class="n">0</i>): <i class="k">return</i> <i class="s">"origin"</i>
+        <i class="k">case</i> (x, <i class="n">0</i>): <i class="k">return</i> f<i class="s">"x={x}"</i>
+        <i class="k">case</i> _: <i class="k">return</i> <i class="s">"other"</i>
+print(f((<i class="n">5</i>, <i class="n">0</i>)), [] <i class="k">or</i> <i class="s">"empty"</i>)</code></pre></div><h3>Output</h3><pre>x=5 empty</pre><h3>Common mistake</h3><p>value or default also replaces valid falsy values such as 0.</p><h3>Exercise</h3><p>Write a default that replaces only None, keeping 0.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>v = <i class="n">0</i>
+print(<i class="n">10</i> <i class="k">if</i> v <i class="k">is</i> <i class="k">None</i> <i class="k">else</i> v)</code></pre></div></details></div></section><section id="t2"><h2>Loops</h2><div data-band="m"><p>A loop repeats work so you don’t have to copy lines.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">for</i> i <i class="k">in</i> range(<i class="n">3</i>):
+    print(<i class="s">"hop"</i>, i)</code></pre></div><h3>Output</h3><pre>hop 0
+hop 1
+hop 2</pre><h3>Common mistake</h3><p>range(3) stops before 3.</p><h3>Exercise</h3><p>Print the numbers 1 to 5.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">for</i> n <i class="k">in</i> range(<i class="n">1</i>, <i class="n">6</i>):
+    print(n)</code></pre></div></details></div><div data-band="h"><p>for walks any sequence; while repeats as long as a test holds. enumerate gives positions too.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">for</i> i, w <i class="k">in</i> enumerate([<i class="s">"a"</i>, <i class="s">"b"</i>], <i class="n">1</i>):
+    print(i, w)
+n = <i class="n">8</i>
+<i class="k">while</i> n &gt; <i class="n">1</i>:
+    n //= <i class="n">2</i>
+print(n)</code></pre></div><h3>Output</h3><pre>1 a
+2 b
+1</pre><h3>Common mistake</h3><p>A while loop whose test never changes runs forever.</p><h3>Exercise</h3><p>Add the even numbers from 1 to 20.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>print(sum(range(<i class="n">2</i>, <i class="n">21</i>, <i class="n">2</i>)))</code></pre></div></details></div><div data-band="c"><p>for consumes the iterator protocol. Generators produce values lazily, so memory stays constant.</p><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">def</i> squares():
+    n = <i class="n">1</i>
+    <i class="k">while</i> <i class="k">True</i>:
+        <i class="k">yield</i> n * n
+        n += <i class="n">1</i>
+<i class="k">for</i> s <i class="k">in</i> squares():
+    <i class="k">if</i> s &gt; <i class="n">20</i>: <i class="k">break</i>
+    print(s, end=<i class="s">" "</i>)</code></pre></div><h3>Output</h3><pre>1 4 9 16</pre><h3>Common mistake</h3><p>Removing items from a list while looping over it skips elements.</p><h3>Exercise</h3><p>Write a generator of Fibonacci numbers and print the first six.</p><details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code><i class="k">from</i> itertools <i class="k">import</i> islice
+<i class="k">def</i> fib():
+    a, b = <i class="n">0</i>, <i class="n">1</i>
+    <i class="k">while</i> <i class="k">True</i>:
+        <i class="k">yield</i> a
+        a, b = b, a + b
+print(list(islice(fib(), <i class="n">6</i>)))</code></pre></div></details></div></section></main><script src="/app.js"></script>
